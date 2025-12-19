@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Center - My Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Navigation Styles */
+        .navbar {
+            background-color: #1e293b;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #3b82f6;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-logo i {
+            margin-right: 10px;
+            color: #10b981;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+        
+        .nav-links a:hover {
+            color: #3b82f6;
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: #334155;
+            border-radius: 30px;
+            padding: 10px 20px;
+            width: 300px;
+        }
+        
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: #e2e8f0;
+            padding: 5px 10px;
+            width: 100%;
+            outline: none;
+            font-size: 0.95rem;
+        }
+        
+        .search-box i {
+            color: #94a3b8;
+        }
+        
+        .user-account {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .user-account:hover {
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+        
+        /* Main Dashboard Content */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 140px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background-color: #1e293b;
+            padding: 30px 20px;
+            border-right: 1px solid #334155;
+        }
+        
+        .sidebar-title {
+            color: #3b82f6;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #334155;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar-title i {
+            color: #10b981;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .sidebar-links {
+            list-style: none;
+        }
+        
+        .sidebar-links li {
+            margin-bottom: 12px;
+        }
+        
+        .sidebar-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-links a:hover {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+        
+        .sidebar-links a.active {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .sidebar-links i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background-color: #0f172a;
+        }
+        
+        .page-title {
+            color: #f8fafc;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .page-title i {
+            color: #10b981;
+        }
+        
+        /* Form Sections */
+        .form-section {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-header h3 {
+            color: #f8fafc;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-header i {
+            color: #3b82f6;
+        }
+        
+        .edit-btn {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border: 1px solid #3b82f6;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .edit-btn:hover {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        /* Form Layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background-color: #334155;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            color: #f8fafc;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+        
+        .program-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .program-item {
+            background-color: #334155;
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .program-item:hover {
+            background-color: #475569;
+        }
+        
+        .program-info h4 {
+            color: #f8fafc;
+            margin-bottom: 5px;
+        }
+        
+        .program-info p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .program-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-active {
+            background-color: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* Logout Section */
+        .logout-section {
+            background-color: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logout-warning {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logout-warning i {
+            color: #ef4444;
+            font-size: 1.8rem;
+        }
+        
+        .logout-text h4 {
+            color: #f8fafc;
+            margin-bottom: 5px;
+        }
+        
+        .logout-text p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+        
+        .logout-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background-color: #dc2626;
+            transform: translateY(-2px);
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: #0f172a;
+            padding: 60px 40px 30px;
+            border-top: 1px solid #334155;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            color: #3b82f6;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #334155;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #3b82f6;
+        }
+        
+        .feature-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .feature-tag {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .contact-info {
+            margin-top: 10px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+            color: #cbd5e1;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .contact-info i {
+            color: #3b82f6;
+            width: 20px;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 30px;
+            text-align: center;
+            color: #94a3b8;
+        }
+        
+        .update-change {
+            display: inline-block;
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 20px;
+            border: 1px solid #3b82f6;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .update-change:hover {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .nav-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .search-box {
+                width: 60%;
+            }
+            
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #334155;
+            }
+            
+            .sidebar-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .sidebar-links li {
+                margin-bottom: 0;
+            }
+            
+            .sidebar-links a {
+                padding: 10px 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .main-content {
+                padding: 20px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                gap: 10px;
+            }
+            
+            .nav-links a {
+                font-size: 0.9rem;
+                padding: 6px 10px;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .user-name {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <i class="fas fa-dumbbell"></i>
+            FITNESS CENTER
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Programs</a></li>
+            <li><a href="#">Tracking</a></li>
+            <li><a href="#">Subscriptions</a></li>
+            <li><a href="#">Blogs</a></li>
+            <li><a href="#">Contact us</a></li>
+        </ul>
+        
+        <div class="nav-right">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search programs">
+            </div>
+            
+            <div class="user-account">
+                <div class="user-avatar">JD</div>
+                <div class="user-name">John Doe</div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2 class="sidebar-title">
+                <i class="fas fa-user-circle"></i> My Account
+            </h2>
+            
+            <div class="sidebar-section">
+                <div class="section-title">Personal Information</div>
+                <ul class="sidebar-links">
+                    <li><a href="#" class="active"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                    <li><a href="#"><i class="fas fa-history"></i> Activity</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="section-title">My Program</div>
+                <ul class="sidebar-links">
+                    <li><a href="#"><i class="fas fa-running"></i> Current Workouts</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> Progress</a></li>
+                    <li><a href="#"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="section-title">Account Management</div>
+                <ul class="sidebar-links">
+                    <li><a href="#"><i class="fas fa-key"></i> Password Manager</a></li>
+                    <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+                    <li><a href="#"><i class="fas fa-credit-card"></i> Billing</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <h1 class="page-title">
+                <i class="fas fa-user-cog"></i> My Account Settings
+            </h1>
+            
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-user"></i> Personal Information</h3>
+                    <button class="edit-btn">Edit Information</button>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" class="form-control" value="John" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" class="form-control" value="Doe" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" class="form-control" value="john.doe@example.com" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" class="form-control" value="+1 (555) 123-4567" readonly>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- My Program Section -->
+            <div class="form-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-dumbbell"></i> My Program</h3>
+                    <button class="edit-btn">Change Program</button>
+                </div>
+                
+                <div class="program-list">
+                    <div class="program-item">
+                        <div class="program-info">
+                            <h4>Advanced HIIT Training</h4>
+                            <p>Mon, Wed, Fri at 7:00 AM | Duration: 8 weeks</p>
+                        </div>
+                        <div class="program-status">
+                            <span class="status-active">Active</span>
+                        </div>
+                    </div>
+                    
+                    <div class="program-item">
+                        <div class="program-info">
+                            <h4>Yoga & Mindfulness</h4>
+                            <p>Tue, Thu at 6:00 PM | Duration: 6 weeks</p>
+                        </div>
+                        <div class="program-status">
+                            <span class="status-active">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Password Manager Section -->
+            <div class="form-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-key"></i> Password Manager</h3>
+                    <button class="edit-btn">Change Password</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" class="form-control" placeholder="Enter your current password">
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" class="form-control" placeholder="Enter new password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm new password">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Logout Section -->
+            <div class="logout-section">
+                <div class="logout-warning">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <div class="logout-text">
+                        <h4>Logout</h4>
+                        <p>You will be signed out from all devices. Make sure to save any changes before logging out.</p>
+                    </div>
+                </div>
+                <button class="logout-btn">Logout Now</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <!-- About Us Column -->
+            <div class="footer-column">
+                <h3>About Us</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Who We Are</a></li>
+                    <li><a href="#">Our Mission</a></li>
+                    <li><a href="#">How It Works</a></li>
+                    <li><a href="#">Success Stories</a></li>
+                    <li><a href="#">Courses</a></li>
+                </ul>
+            </div>
+            
+            <!-- Quick Links Column -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Browse</a></li>
+                    <li><a href="#">Packages</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            
+            <!-- Feature Column -->
+            <div class="footer-column">
+                <h3>Feature Classes</h3>
+                <div class="feature-tags">
+                    <span class="feature-tag">HIIT</span>
+                    <span class="feature-tag">Strength</span>
+                    <span class="feature-tag">Yoga</span>
+                    <span class="feature-tag">Cardio</span>
+                    <span class="feature-tag">Cycling</span>
+                </div>
+            </div>
+            
+            <!-- Contact & Social Column -->
+            <div class="footer-column">
+                <h3>Contact & Social</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Saik Street, Chennai, TN</p>
+                    <p><i class="fas fa-phone-alt"></i> +91-7867980-688</p>
+                    <p><i class="fas fa-envelope"></i> Fitness@Fitnesscenter.com</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="update-change">Update Changes</div>
+            <p style="margin-top: 30px; font-size: 0.9rem;">© 2025 Fitness Center. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Add interactivity to dashboard elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle edit button clicks
+            const editButtons = document.querySelectorAll('.edit-btn');
+            editButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const section = this.closest('.form-section');
+                    const sectionTitle = section.querySelector('h3').textContent;
+                    alert(`Edit mode activated for: ${sectionTitle}`);
+                    
+                    // For demo purposes, enable inputs
+                    if (sectionTitle.includes('Personal Information')) {
+                        const inputs = section.querySelectorAll('input[readonly]');
+                        inputs.forEach(input => {
+                            input.removeAttribute('readonly');
+                            input.style.backgroundColor = '#475569';
+                        });
+                    }
+                });
+            });
+            
+            // Handle logout button
+            const logoutBtn = document.querySelector('.logout-btn');
+            logoutBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to logout? You will be redirected to the login page.')) {
+                    alert('You have been logged out successfully.');
+                    // In a real app, you would redirect to login page
+                    // window.location.href = '/login';
+                }
+            });
+            
+            // Handle update changes button
+            const updateBtn = document.querySelector('.update-change');
+            updateBtn.addEventListener('click', function() {
+                alert('All changes have been updated successfully!');
+            });
+            
+            // Handle form submissions
+            const forms = document.querySelectorAll('.form-section');
+            forms.forEach(form => {
+                const inputs = form.querySelectorAll('.form-control');
+                inputs.forEach(input => {
+                    input.addEventListener('blur', function() {
+                        if (this.value.trim() !== '') {
+                            this.style.borderColor = '#10b981';
+                        }
+                    });
+                });
+            });
+            
+            // Handle sidebar link clicks
+            const sidebarLinks = document.querySelectorAll('.sidebar-links a');
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    sidebarLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const linkText = this.textContent;
+                    const pageTitle = document.querySelector('.page-title');
+                    pageTitle.innerHTML = `<i class="fas fa-user-cog"></i> ${linkText}`;
+                });
+            });
+            
+            // Handle navbar link clicks
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const linkText = this.textContent;
+                    alert(`Navigating to: ${linkText} page`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

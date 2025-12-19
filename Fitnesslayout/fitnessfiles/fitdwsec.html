@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fitness Center – Daily Guided Workouts</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f7f7f7;
+  color: #222;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: #fff;
+}
+
+.logo img {
+  height: 45px;
+}
+
+nav a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #333;
+}
+
+nav a.active {
+  color: red;
+  font-weight: bold;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  padding: 6px 12px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+.icon {
+  font-size: 18px;
+}
+
+/* ===== HERO ===== */
+.hero {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.hero img {
+  width: 45%;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+/* ===== OPTIONS ===== */
+.options {
+  width: 70%;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  text-align: center;
+}
+
+.options label {
+  font-size: 15px;
+}
+
+.options .center {
+  grid-column: span 3;
+}
+
+/* ===== DAYS ===== */
+.days {
+  width: 75%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.day-card h3 {
+  margin-bottom: 15px;
+}
+
+.day-card ul li {
+  list-style: none;
+  margin-bottom: 10px;
+  padding-left: 25px;
+  position: relative;
+}
+
+.day-card ul li::before {
+  content: "✔";
+  color: green;
+  position: absolute;
+  left: 0;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #fff;
+  padding: 40px;
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+}
+
+footer h4 {
+  margin-bottom: 15px;
+}
+
+footer p {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.footer-logo img {
+  width: 80px;
+}
+
+/* ===== COPYRIGHT ===== */
+.copyright {
+  text-align: center;
+  padding: 15px;
+  font-size: 13px;
+  background: #fff;
+}
+
+</style>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="logo">
+    <img src="fitlogo1.jpg" alt="Fitness Center">
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#" class="active">Programs</a>
+    <a href="#">Tracking</a>
+    <a href="#">Subscriptions</a>
+    <a href="#">Blogs</a>
+    <a href="#">Contact us</a>
+  </nav>
+
+  <div class="nav-right">
+    <div class="search-box">
+      <input type="text" placeholder="Search programs">
+      <span>🔍</span>
+    </div>
+    <img src="profilepic.jpg" class="avatar">
+    <span class="icon">♡</span>
+    <span class="icon">🔔</span>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <h2>Daily works</h2>
+  <img src="dailyex.jpg" alt="Daily Workouts">
+</section>
+
+<!-- ================= PROGRAM OPTIONS ================= -->
+<section class="options">
+  <label><input type="radio" name="program"> Weekly Progress Tracking</label>
+  <label><input type="radio" name="program"> Nutrition & Meal Plans</label>
+  <label class="center"><input type="radio" name="program" checked> Daily Guided Workouts</label>
+  <label><input type="radio" name="program"> Motivational Challenges</label>
+  <label><input type="radio" name="program"> Expert Tips & Coaching</label>
+</section>
+
+<!-- ================= WORKOUT DAYS ================= -->
+<section class="days">
+
+  <div class="day-card">
+    <h3>Day 1 – Full Body Burn</h3>
+    <ul>
+      <li>Warm-up (5 mins cardio)</li>
+      <li>HIIT Full Body Circuit (20 mins)</li>
+      <li>Core Strength (10 mins)</li>
+      <li>Cool Down Stretch (5 mins)</li>
+    </ul>
+  </div>
+
+  <div class="day-card">
+    <h3>Day 2 – Lower Body Focus</h3>
+    <ul>
+      <li>Glute Activation (5 mins)</li>
+      <li>Leg Day Workout (Squats, Lunges, Deadlifts – 25 mins)</li>
+      <li>Resistance Band Burnout (10 mins)</li>
+      <li>Recovery Stretch (5 mins)</li>
+    </ul>
+  </div>
+
+  <div class="day-card">
+    <h3>Day 3 – Active Recovery + Mobility</h3>
+    <ul>
+      <li>Dynamic Stretching (10 mins)</li>
+      <li>Foam Rolling Routine (10 mins)</li>
+      <li>Guided Breathing / Light Yoga (10 mins)</li>
+    </ul>
+  </div>
+
+  <div class="day-card">
+    <h3>Day 4 – Upper Body Strength</h3>
+    <ul>
+      <li>Push-Up Variations (5 mins)</li>
+      <li>Dumbbell Circuit (Shoulders, Back, Arms – 25 mins)</li>
+      <li>Core Blaster (10 mins)</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png">
+  </div>
+
+  <div>
+    <h4>About Us</h4>
+    <p>Who We Are</p>
+    <p>Our Mission</p>
+    <p>How It Works</p>
+    <p>Success</p>
+    <p>Courses</p>
+  </div>
+
+  <div>
+    <h4>Quick Links</h4>
+    <p>Browse</p>
+    <p>Packages</p>
+    <p>Categories</p>
+    <p>Support</p>
+    <p>Blog</p>
+  </div>
+
+  <div>
+    <h4>Feature</h4>
+    <p>HIIT</p>
+    <p>Strength Yoga</p>
+    <p>Cardio</p>
+    <p>Cycling</p>
+  </div>
+
+  <div>
+    <h4>Contact & Social</h4>
+    <p>123 saik Street, Chennai, TN</p>
+    <p>+91-7867980-688</p>
+    <p>Fitness@Fitnesscenter.com</p>
+  </div>
+</footer>
+
+<div class="copyright">
+  © 2025 Fitness center. All rights reserved. |
+  Terms & Conditions | Privacy Policy
+</div>
+
+</body>
+</html>

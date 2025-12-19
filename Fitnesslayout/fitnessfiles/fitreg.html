@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register Free</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #fdf3f3;
+  display: flex;
+}
+
+/* ===== LEFT FORM ===== */
+.container {
+  width: 55%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: #fff;
+  width: 420px;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.card h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: 1.5px solid #ff3b30;
+  margin-bottom: 18px;
+  outline: none;
+}
+
+.login-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.login-btn {
+  background: #ff3b30;
+  color: #fff;
+  border: none;
+  padding: 12px 45px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.forgot {
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+}
+
+.divider {
+  text-align: center;
+  margin: 25px 0;
+  font-weight: bold;
+}
+
+.social-box {
+  border: 1.5px solid #ff3b30;
+  border-radius: 30px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+}
+
+.social {
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.signup {
+  text-align: center;
+  font-size: 14px;
+}
+
+.signup span {
+  color: #ff3b30;
+  cursor: pointer;
+}
+
+/* ===== RIGHT IMAGE ===== */
+.image-section {
+  width: 45%;
+  background: url("fitimage.jpg") center/cover no-repeat;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <div class="close">✕</div>
+    <h2>Register Free !</h2>
+
+    <input class="input" type="email" placeholder="Enter your e-mail">
+    <input class="input" type="password" placeholder="Password">
+
+    <div class="login-row">
+      <button class="login-btn">Login</button>
+      <span class="forgot">Forget your password?</span>
+    </div>
+
+    <div class="divider">Sign Up Using</div>
+
+    <div class="social-box">
+      <span class="social">G</span>
+      <span class="social">f</span>
+      <span class="social">📸</span>
+      <span class="social">🐦</span>
+    </div>
+
+    <div class="signup">
+      Don’t have an account ? <span>Create New Account</span>
+    </div>
+  </div>
+</div>
+
+<div class="image-section"></div>
+
+</body>
+</html>

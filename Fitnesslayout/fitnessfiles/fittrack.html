@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weekly Progress Tracking</title>
+ 
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f6f7f9;
+}
+
+/* NAVBAR */
+.navbar {
+  background: #fff;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #000;
+}
+
+nav a.active {
+  color: red;
+  font-weight: bold;
+}
+
+.logo img {
+  height: 45px;
+}
+
+.search {
+  border: 1px solid #aaa;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.search input {
+  border: none;
+  outline: none;
+}
+
+.avatar {
+  width: 35px;
+  border-radius: 50%;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  margin: 50px 0;
+}
+
+.hero img {
+  width: 55%;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+/* FEATURES */
+.features {
+  display: flex;
+  justify-content: space-around;
+  margin: 40px 0;
+}
+
+.features label {
+  font-size: 14px;
+}
+
+/* CONTENT */
+.content {
+  width: 85%;
+  margin: auto;
+  display: flex;
+  gap: 40px;
+}
+
+/* LEFT */
+.left {
+  width: 55%;
+}
+
+.left h2 {
+  margin-bottom: 20px;
+}
+
+.left h4 {
+  margin: 20px 0 10px;
+}
+
+.checklist {
+  list-style: none;
+}
+
+.checklist li {
+  margin-bottom: 10px;
+}
+
+.checklist li::before {
+  content: "✔ ";
+  color: green;
+}
+
+/* RIGHT */
+.right {
+  width: 45%;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.stat {
+  background: #eef3ff;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  flex: 1;
+  font-size: 13px;
+}
+
+/* CHART */
+.chart {
+  background: #fff;
+  height: 220px;
+  border-radius: 12px;
+  position: relative;
+  padding: 20px;
+}
+
+.y-axis {
+  position: absolute;
+  left: 10px;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 160px;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.x-axis {
+  position: absolute;
+  bottom: 10px;
+  left: 50px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.line {
+  position: absolute;
+  top: 40px;
+  left: 50px;
+  right: 20px;
+  bottom: 40px;
+  border-top: 2px solid orange;
+}
+
+/* FOOTER */
+footer {
+  background: #fff;
+  margin-top: 60px;
+  padding: 30px;
+}
+
+.footer-cols {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer-logo {
+  height: 40px;
+}
+
+.policy {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+</style>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+  <div class="logo">
+    <img src="logo.png" alt="Fitness Center">
+  </div>
+
+  <nav>
+    <a href="fitcenterhome1.html">Home</a>
+    <a class="active" href="fitprogfilter.html">Programs</a>
+    <a href="fittrack.html">Tracking</a>
+    <a href="fitsubs.html">Subscriptions</a>
+    <a href="fitblog.html">Blogs</a>
+    <a href="fitcontact.html">Contact us</a>
+  </nav>
+
+  <div class="nav-right">
+    <div class="search">
+      <input type="text" placeholder="Search programs">
+      🔍
+    </div>
+    <img src="profileimg.png" class="avatar">
+    ♡ 🔔
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <h2>Weekly progress tracking</h2>
+  <img src="tracker.jpg" alt="Fitness Tracker">
+</section>
+
+<!-- ===== FEATURE SELECTOR ===== -->
+<section class="features">
+  <label><input type="radio" name="feature"> Daily Guided Workouts</label>
+  <label><input type="radio" name="feature" checked> Weekly Progress Tracking</label>
+  <label><input type="radio" name="feature"> Nutrition & Meal Plans</label>
+  <label><input type="radio" name="feature"> Motivational Challenges</label>
+  <label><input type="radio" name="feature"> Expert Tips & Coaching</label>
+</section>
+
+<!-- ===== CONTENT ===== -->
+<section class="content">
+
+  <!-- LEFT -->
+  <div class="left">
+    <h2>Weekly Progress Tracking</h2>
+
+    <h4>Initial Assessment & Goal Setting</h4>
+    <ul class="checklist">
+      <li>Baseline fitness test (strength, endurance, flexibility)</li>
+      <li>Body measurements (weight, BMI, waist/hip ratio)</li>
+      <li>Personalized goal setup (e.g., lose 5kg in 4 weeks)</li>
+    </ul>
+
+    <h4>Performance Milestones</h4>
+    <ul class="checklist">
+      <li>7-day streaks</li>
+      <li>New personal records (e.g., 30-min HIIT)</li>
+      <li>Nutrition adherence for 5 consecutive days</li>
+    </ul>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <h3>WEEKLY PROGRESS</h3>
+
+    <div class="stats">
+      <div class="stat">⚖️ Weight<br><b>-0.4 kg</b></div>
+      <div class="stat">✔ Workouts<br><b>5/7</b></div>
+      <div class="stat">👣 Steps<br><b>56,700</b></div>
+      <div class="stat">🔥 Calories<br><b>12,320</b></div>
+    </div>
+
+    <!-- CHART PLACEHOLDER -->
+    <div class="chart">
+      <div class="y-axis">
+        <span>3000</span>
+        <span>2000</span>
+        <span>1000</span>
+        <span>0</span>
+      </div>
+      <div class="x-axis">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+        <span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div class="line"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-cols">
+    <div>
+      <img src="logo.png" class="footer-logo">
+      <p>© 2025 Fitness center.</p>
+    </div>
+
+    <div>
+      <h4>About Us</h4>
+      <p>Who We Are</p>
+      <p>Our Mission</p>
+      <p>How It Works</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <p>Browse</p>
+      <p>Packages</p>
+      <p>Support</p>
+    </div>
+
+    <div>
+      <h4>Contact & Social</h4>
+      <p>123 saik Street, Chennai</p>
+      <p>+91-7867980-688</p>
+      <p>Fitness@Fitnesscenter.com</p>
+    </div>
+  </div>
+
+  <p class="policy">Terms & Conditions | Privacy Policy</p>
+</footer>
+
+</body>
+</html>

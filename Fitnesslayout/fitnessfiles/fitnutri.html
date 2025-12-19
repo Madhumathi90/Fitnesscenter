@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nutrition & Meal Plans</title>
+ 
+</head>
+<style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f7f7f7;
+  color: #222;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #fff;
+}
+
+.logo img {
+  height: 45px;
+}
+
+nav a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #333;
+}
+
+nav a.active {
+  color: red;
+  font-weight: bold;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  padding: 6px 12px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+.icon {
+  font-size: 18px;
+}
+
+/* ===== HERO ===== */
+.hero {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.hero img {
+  width: 45%;
+  margin-top: 20px;
+  border-radius: 10px;
+}
+
+/* ===== OPTIONS ===== */
+.options {
+  width: 70%;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  text-align: center;
+}
+
+.options .center {
+  grid-column: span 3;
+}
+
+/* ===== MEAL PLAN ===== */
+.meal-plan {
+  width: 80%;
+  margin: auto;
+}
+
+.meal-plan h2 {
+  margin-bottom: 30px;
+}
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 40px;
+}
+
+.meal-grid ul {
+  list-style: none;
+}
+
+.meal-grid ul li {
+  margin-bottom: 10px;
+  padding-left: 22px;
+  position: relative;
+}
+
+.meal-grid ul li::before {
+  content: "✔";
+  color: green;
+  position: absolute;
+  left: 0;
+}
+
+.red {
+  color: red;
+  margin-bottom: 15px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #fff;
+  padding: 40px;
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+}
+
+footer h4 {
+  margin-bottom: 15px;
+}
+
+footer p {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.footer-logo img {
+  width: 80px;
+}
+
+/* ===== COPYRIGHT ===== */
+.copyright {
+  text-align: center;
+  font-size: 13px;
+  padding: 15px;
+  background: #fff;
+}
+
+</style>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<header class="navbar">
+  <div class="logo">
+    <img src="fitnesslogo.png" alt="Fitness Center">
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#" class="active">Programs</a>
+    <a href="#">Tracking</a>
+    <a href="#">Subscriptions</a>
+    <a href="#">Blogs</a>
+    <a href="#">Contact us</a>
+  </nav>
+
+  <div class="nav-right">
+    <div class="search-box">
+      <input type="text" placeholder="Search programs">
+      <span>🔍</span>
+    </div>
+    <img src="profileimg.png" class="avatar">
+    <span class="icon">♡</span>
+    <span class="icon">🔔</span>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <h2>Nutrition and meals</h2>
+  <img src="nutrition.jpg" alt="Nutrition">
+</section>
+
+<!-- ========== OPTIONS ========== -->
+<section class="options">
+  <label><input type="radio" name="program"> Weekly Progress Tracking</label>
+  <label><input type="radio" name="program"> Daily Guided Workouts</label>
+  <label class="center"><input type="radio" name="program" checked> Nutrition & Meal Plans</label>
+  <label><input type="radio" name="program"> Motivational Challenges</label>
+  <label><input type="radio" name="program"> Expert Tips & Coaching</label>
+</section>
+
+<!-- ========== MEAL PLAN ========== -->
+<section class="meal-plan">
+  <h2>Weekly Meal Plan Overview</h2>
+
+  <div class="meal-grid">
+
+    <div>
+      <h3 class="red">Day</h3>
+      <p>Monday</p>
+      <p>Tuesday</p>
+      <p>Wednesday</p>
+      <p>Thursday</p>
+      <p>Friday</p>
+      <p>Saturday</p>
+      <p>Sunday</p>
+    </div>
+
+    <div>
+      <h3 class="red">Breakfast</h3>
+      <ul>
+        <li>Oatmeal + Berries</li>
+        <li>Avocado Toast + Egg</li>
+        <li>Smoothie Bowl</li>
+        <li>Scrambled Eggs + Toast</li>
+        <li>Protein Pancakes</li>
+        <li>Yogurt Parfait</li>
+        <li>Banana Protein Shake</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="red">Dinner</h3>
+      <ul>
+        <li>Quinoa + Veggie Stir-fry</li>
+        <li>Brown Rice + Salmon</li>
+        <li>Grilled Turkey Breast</li>
+        <li>Zucchini Noodles + Tofu</li>
+        <li>Pasta + Lean Meat Sauce</li>
+        <li>Veggie Tacos</li>
+        <li>Stir-fried Chicken + Rice</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="red">Lunch</h3>
+      <ul>
+        <li>Grilled Chicken Bowl</li>
+        <li>Tuna Salad Wrap</li>
+        <li>Chickpea Salad</li>
+        <li>Lentil Soup + Bread</li>
+        <li>Chicken Caesar Salad</li>
+        <li>Quinoa Tabbouleh Bowl</li>
+        <li>Baked Sweet Potato</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="red">Snack Ideas</h3>
+      <ul>
+        <li>Greek Yogurt + Nuts</li>
+        <li>Apple Slices + Peanut Butter</li>
+        <li>Protein Bar</li>
+        <li>Carrot Sticks + Hummus</li>
+        <li>Handful of Almonds</li>
+        <li>Rice Cakes + Avocado</li>
+        <li>Cottage Cheese + Fruit</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png">
+  </div>
+
+  <div>
+    <h4>About Us</h4>
+    <p>Who We Are</p>
+    <p>Our Mission</p>
+    <p>How It Works</p>
+    <p>Success</p>
+    <p>Courses</p>
+  </div>
+
+  <div>
+    <h4>Quick Links</h4>
+    <p>Browse</p>
+    <p>Packages</p>
+    <p>Categories</p>
+    <p>Support</p>
+    <p>Blog</p>
+  </div>
+
+  <div>
+    <h4>Feature</h4>
+    <p>HIIT</p>
+    <p>Strength Yoga</p>
+    <p>Cardio</p>
+    <p>Cycling</p>
+  </div>
+
+  <div>
+    <h4>Contact & Social</h4>
+    <p>123 saik Street, Chennai, TN</p>
+    <p>+91-7867980-688</p>
+    <p>Fitness@Fitnesscenter.com</p>
+  </div>
+</footer>
+
+<div class="copyright">
+  © 2025 Fitness center. All rights reserved. |
+  Terms & Conditions | Privacy Policy
+</div>
+
+</body>
+</html>

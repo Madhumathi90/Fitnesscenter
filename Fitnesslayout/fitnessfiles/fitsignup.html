@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ===== LEFT IMAGE ===== */
+.left-image {
+  width: 50%;
+  background: url("gym-signup.jpg") center/cover no-repeat;
+}
+
+/* ===== RIGHT SIGNUP CARD ===== */
+.right {
+  width: 50%;
+  background: #fdf3f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: #fff;
+  width: 420px;
+  padding: 40px 35px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.card h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 26px;
+}
+
+/* ===== INPUTS ===== */
+.input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 30px;
+  border: 1.5px solid #ff3b30;
+  margin-bottom: 18px;
+  outline: none;
+  font-size: 14px;
+}
+
+/* ===== BUTTON ===== */
+.signup-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  margin: 20px 0;
+}
+
+/* ===== FOOT TEXT ===== */
+.footer-text {
+  text-align: center;
+  font-size: 14px;
+}
+
+.footer-text span {
+  color: #ff3b30;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT IMAGE -->
+<div class="left-image"><img src="abouimg1.jpg"alt="signup"></div>
+
+<!-- RIGHT SIGNUP FORM -->
+<div class="right">
+  <div class="card">
+    <div class="close">✕</div>
+
+    <h2>Sign Up</h2>
+
+    <input class="input" type="text" placeholder="Full Name">
+    <input class="input" type="email" placeholder="Email">
+    <input class="input" type="password" placeholder="Password">
+
+    <button class="signup-btn">Sign Up</button>
+
+    <div class="footer-text">
+      Already have an account ? <span>Log in</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

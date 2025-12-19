@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Programs | Fitness Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f6f8;
+}
+
+/* NAVBAR */
+.navbar {
+  background: #fff;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #000;
+}
+
+nav a.active {
+  color: red;
+  font-weight: bold;
+}
+
+.logo img {
+  height: 45px;
+}
+
+.search {
+  border: 1px solid #aaa;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.search input {
+  border: none;
+  outline: none;
+}
+
+.avatar {
+  width: 35px;
+  border-radius: 50%;
+}
+
+/* MAIN */
+.main {
+  display: flex;
+  padding: 30px;
+  gap: 30px;
+}
+
+/* FILTERS */
+.filters {
+  width: 260px;
+  background: #ff3b30;
+  color: #fff;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+.filters h3 {
+  margin: 20px 0 10px;
+}
+
+.filters label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  background: #fff;
+  color: #000;
+  font-weight: bold;
+}
+
+/* PROGRAM GRID */
+.programs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* CARD */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.fav {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: red;
+  color: #fff;
+  padding: 5px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.card-body {
+  padding: 15px;
+}
+
+.card-body h4 {
+  margin-bottom: 8px;
+}
+
+.trainer, .price {
+  color: red;
+  font-size: 13px;
+}
+
+.card button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+}
+
+/* FOOTER */
+footer {
+  background: #fff;
+  margin-top: 50px;
+  padding: 30px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.footer-logo {
+  height: 40px;
+}
+
+.copy {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+</style>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="logo">
+    <img src="logo.png" alt="Fitness Center">
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a class="active" href="#">Programs</a>
+    <a href="#">Tracking</a>
+    <a href="#">Subscriptions</a>
+    <a href="#">Blogs</a>
+    <a href="#">Contact us</a>
+  </nav>
+
+  <div class="nav-right">
+    <div class="search">
+      <input type="text" placeholder="Search programs">
+      🔍
+    </div>
+    <img src="profile.png" class="avatar">
+    ♡ 🔔
+  </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+
+  <!-- ===== FILTER SIDEBAR ===== -->
+  <aside class="filters">
+    <h3>Types of Program</h3>
+    <label><input type="checkbox" checked> Weight loss</label>
+    <label><input type="checkbox"> Muscle gain</label>
+    <label><input type="checkbox"> Flexibility Mindfulness</label>
+    <label><input type="checkbox"> Endurance</label>
+    <label><input type="checkbox"> General fitness</label>
+    <label><input type="checkbox"> Strength training</label>
+
+    <h3>Program Type</h3>
+    <label><input type="radio" name="type" checked> Daily workouts</label>
+    <label><input type="radio" name="type"> Personal Trainings</label>
+    <label><input type="radio" name="type"> Corporate wellness</label>
+    <label><input type="radio" name="type"> Video Based session</label>
+    <label><input type="radio" name="type"> Home workouts</label>
+
+    <h3>Duration</h3>
+    <label><input type="radio" name="duration"> 7 Days</label>
+    <label><input type="radio" name="duration"> 14 Days</label>
+    <label><input type="radio" name="duration"> 30 Days</label>
+    <label><input type="radio" name="duration"> 3 Months</label>
+    <label><input type="radio" name="duration"> Ongoing</label>
+
+    <h3>Subscription Type</h3>
+    <label><input type="checkbox"> Basic plan</label>
+    <label><input type="checkbox"> Premium plan</label>
+    <label><input type="checkbox"> Standard plan</label>
+
+    <h3>Ratings</h3>
+    <label><input type="radio" name="rating"> 5 star ★★★★★</label>
+    <label><input type="radio" name="rating"> 4 star & above</label>
+
+    <button class="submit-btn">Submit</button>
+  </aside>
+
+  <!-- ===== PROGRAM GRID ===== -->
+  <section class="programs">
+
+    <!-- CARD -->
+    <div class="card">
+      <span class="fav">♥</span>
+      <img src="p1.jpg">
+      <div class="card-body">
+        <h4>Weight loss program</h4>
+        <p>6 weeks</p>
+        <p>Daily 1 hour session</p>
+        <p class="trainer">Trainer : Thompson</p>
+        <p class="price">Rupees: 2500/Month</p>
+        <button>Subscribe</button>
+      </div>
+    </div>
+
+    <!-- DUPLICATE CARDS -->
+    <div class="card">
+      <span class="fav">♥</span>
+      <img src="p2.jpg">
+      <div class="card-body">
+        <h4>Weight loss program</h4>
+        <p>6 weeks</p>
+        <p>Daily 1 hour session</p>
+        <p class="trainer">Trainer : Thompson</p>
+        <p class="price">Rupees: 2500/Month</p>
+        <button>Subscribe</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="fav">♥</span>
+      <img src="p3.jpg">
+      <div class="card-body">
+        <h4>Weight loss program</h4>
+        <p>6 weeks</p>
+        <p>Daily 1 hour session</p>
+        <p class="trainer">Trainer : Thompson</p>
+        <p class="price">Rupees: 2500/Month</p>
+        <button>Subscribe</button>
+      </div>
+    </div>
+
+    <!-- COPY MORE CARDS AS NEEDED -->
+
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-grid">
+
+    <div>
+      <img src="logo.png" class="footer-logo">
+    </div>
+
+    <div>
+      <h4>About Us</h4>
+      <p>Who We Are</p>
+      <p>Our Mission</p>
+      <p>How It Works</p>
+      <p>Success</p>
+      <p>Courses</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <p>Browse</p>
+      <p>Packages</p>
+      <p>Categories</p>
+      <p>Support</p>
+      <p>Blog</p>
+    </div>
+
+    <div>
+      <h4>Feature</h4>
+      <p>HIIT</p>
+      <p>Strength Yoga</p>
+      <p>Cardio</p>
+      <p>Cycling</p>
+    </div>
+
+    <div>
+      <h4>Contact & Social</h4>
+      <p>123 saik Street, Chennai</p>
+      <p>+91-7867980-688</p>
+      <p>Fitness@Fitnesscenter.com</p>
+    </div>
+
+  </div>
+
+  <p class="copy">© 2025 Fitness center. Terms & Conditions | Privacy Policy</p>
+</footer>
+
+</body>
+</html>

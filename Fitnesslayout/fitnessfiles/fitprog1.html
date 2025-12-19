@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Programs</title>
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f6f7f9;
+}
+
+/* NAVBAR */
+.navbar {
+  background: #fff;
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #000;
+}
+
+nav a.active {
+  color: red;
+  font-weight: bold;
+}
+
+.logo img {
+  height: 50px;
+}
+
+.search {
+  border: 1px solid #aaa;
+  border-radius: 20px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.search input {
+  border: none;
+  outline: none;
+}
+
+.avatar {
+  width: 35px;
+  border-radius: 50%;
+}
+
+/* LAYOUT */
+.container {
+  display: flex;
+  width: 95%;
+  margin: 30px auto;
+}
+
+/* FILTER */
+.filter {
+  width: 23%;
+  background: #ff3b30;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.filter h3 {
+  margin: 20px 0 10px;
+}
+
+.filter label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.filter input {
+  margin-right: 6px;
+}
+
+.submit {
+  margin-top: 20px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* PROGRAMS */
+.programs {
+  width: 75%;
+  margin-left: 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: red;
+  color: #fff;
+  padding: 5px;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.card h4 {
+  margin: 10px 0 6px;
+}
+
+.trainer, .price {
+  color: red;
+  font-size: 14px;
+}
+
+.card button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+}
+
+/* FOOTER */
+footer {
+  background: #fff;
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+}
+
+</style>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="logo">
+    <img src="logo.png" alt="Fitness Center">
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a class="active" href="#">Programs</a>
+    <a href="#">Tracking</a>
+    <a href="#">Subscriptions</a>
+    <a href="#">Blogs</a>
+    <a href="#">Contact us</a>
+  </nav>
+
+  <div class="nav-right">
+    <div class="search">
+      <input type="text" placeholder="Search programs">
+      🔍
+    </div>
+    <img src="profile.png" class="avatar">
+    ♡ 🔔
+  </div>
+</header>
+
+<!-- ================= CONTENT ================= -->
+<div class="container">
+
+  <!-- ===== FILTER SIDEBAR ===== -->
+  <aside class="filter">
+    <h3>Types of Program</h3>
+    <label><input type="checkbox"> Weight loss</label>
+    <label><input type="checkbox"> Muscle gain</label>
+    <label><input type="checkbox"> Flexibility Mindfulness</label>
+    <label><input type="checkbox"> Endurance</label>
+    <label><input type="checkbox"> General fitness</label>
+    <label><input type="checkbox"> Strength training</label>
+
+    <h3>Program Type</h3>
+    <label><input type="radio" name="type"> Daily workouts</label>
+    <label><input type="radio" name="type"> Personal Trainings</label>
+    <label><input type="radio" name="type"> Corporate wellness</label>
+    <label><input type="radio" name="type"> Video Based session</label>
+    <label><input type="radio" name="type"> Home workouts</label>
+
+    <h3>Duration</h3>
+    <label><input type="radio" name="duration"> 7 Days</label>
+    <label><input type="radio" name="duration"> 14 Days</label>
+    <label><input type="radio" name="duration"> 30 Days</label>
+    <label><input type="radio" name="duration"> 3 Month</label>
+    <label><input type="radio" name="duration"> Ongoing</label>
+
+    <h3>Subscription Type</h3>
+    <label><input type="checkbox"> Basic plan</label>
+    <label><input type="checkbox"> Premium plan</label>
+    <label><input type="checkbox"> Standard plan</label>
+
+    <h3>Ratings</h3>
+    <label><input type="radio" name="rating"> 5 star ★★★★★</label>
+    <label><input type="radio" name="rating"> 4 star & Above</label>
+
+    <button class="submit">Submit</button>
+  </aside>
+
+  <!-- ===== PROGRAM CARDS ===== -->
+  <section class="programs">
+
+    <!-- CARD -->
+    <div class="card">
+      <span class="fav">♥</span>
+      <img src="hiit.jpg">
+      <h4>HIIT Fitness</h4>
+      <p>6 weeks</p>
+      <p>Daily 1 hour session</p>
+      <p class="trainer">Trainer : Thompson</p>
+      <p class="price">Rupees:2500/Month</p>
+      <button>Subscribe</button>
+    </div>
+
+    <div class="card">
+      <span class="fav">♥</span>
+      <img src="personal.jpg">
+      <h4>Personal training</h4>
+      <p>6 weeks</p>
+      <p>Daily 1 hour session</p>
+      <p class="trainer">Trainer : Martine</p>
+      <p class="price">Rupees:2500/Month</p>
+      <button>Subscribe</button>
+    </div>
+
+    <div class="card">
+      <span class="fav">♥</span>
+      <img src="corporate.jpg">
+      <h4>Corporate wellness</h4>
+      <p>6 weeks</p>
+      <p>Daily 1 hour session</p>
+      <p class="trainer">Trainer : Catherine</p>
+      <p class="price">Rupees:2500/Month</p>
+      <button>Subscribe</button>
+    </div>
+
+    <div class="card">
+      <span class="fav">♥</span>
+      <img src="nutrition.jpg">
+      <h4>Nutrition Program</h4>
+      <p>6 weeks</p>
+      <p>Daily 1 hour session</p>
+      <p class="trainer">Trainer : David</p>
+      <p class="price">Rupees:2500/Month</p>
+      <button>Subscribe</button>
+    </div>
+
+    <div class="card">
+      <span class="fav">♥</span>
+      <img src="cardio.jpg">
+      <h4>Cardio program</h4>
+      <p>6 weeks</p>
+      <p>Daily 1 hour session</p>
+      <p class="trainer">Trainer : Catherine</p>
+      <p class="price">Rupees:2500/Month</p>
+      <button>Subscribe</button>
+    </div>
+
+    <div class="card">
+      <span class="fav">♥</span>
+      <img src="health.jpg">
+      <h4>Healthcare program</h4>
+      <p>6 weeks</p>
+      <p>Daily 1 hour session</p>
+      <p class="trainer">Trainer : Andrew</p>
+      <p class="price">Rupees:2500/Month</p>
+      <button>Subscribe</button>
+    </div>
+
+    <div class="card">
+      <span class="fav">♥</span>
+      <img src="weight.jpg">
+      <h4>Weight loss program</h4>
+      <p>6 weeks</p>
+      <p>Daily 1 hour session</p>
+      <p class="trainer">Trainer : Thompson</p>
+      <p class="price">Rupees:2500/Month</p>
+      <button>Subscribe</button>
+    </div>
+
+    <div class="card">
+      <span class="fav">♥</span>
+      <img src="strength.jpg">
+      <h4>Strength Training</h4>
+      <p>6 weeks</p>
+      <p>Daily 1 hour session</p>
+      <p class="trainer">Trainer : Stew</p>
+      <p class="price">Rupees:2500/Month</p>
+      <button>Subscribe</button>
+    </div>
+
+    <div class="card">
+      <span class="fav">♥</span>
+      <img src="yoga.jpg">
+      <h4>Yoga and meditation</h4>
+      <p>6 weeks</p>
+      <p>Daily 1 hour session</p>
+      <p class="trainer">Trainer : Thompson</p>
+      <p class="price">Rupees:2500/Month</p>
+      <button>Subscribe</button>
+    </div>
+
+  </section>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p>© 2025 Fitness center. All rights reserved.</p>
+  <p>Terms & Conditions | Privacy Policy</p>
+</footer>
+
+</body>
+</html>
